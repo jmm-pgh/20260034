@@ -1,0 +1,2046 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily" xmlns:am="http://schemas.microsoft.com/sqlserver/reporting/authoringmetadata">
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>93188a1f-c533-435a-b6f2-02c4f9a53843</rd:ReportID>
+  <am:AuthoringMetadata>
+    <am:CreatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.1.30001.02</am:Version>
+    </am:CreatedBy>
+    <am:UpdatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.1.30001.02</am:Version>
+    </am:UpdatedBy>
+    <am:LastModifiedTimestamp>2026-06-25T15:05:34.7463169Z</am:LastModifiedTimestamp>
+  </am:AuthoringMetadata>
+  <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="SQL">
+      <rd:SecurityType>DataBase</rd:SecurityType>
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString>Data Source=192.168.1.68;Initial Catalog=PoolAnodeData</ConnectString>
+        <Prompt>Specify a user name and password for data source SQL:</Prompt>
+      </ConnectionProperties>
+      <rd:DataSourceID>25a203dc-80a1-43f8-987c-145a087e8a64</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="SampleData">
+      <Query>
+        <DataSourceName>SQL</DataSourceName>
+        <QueryParameters>
+          <QueryParameter Name="@SampleID">
+            <rd:UserDefined>true</rd:UserDefined>
+            <Value>=Parameters!SampleID.Value</Value>
+          </QueryParameter>
+        </QueryParameters>
+        <CommandText>SELECT
+    sd.*,
+    p.CoatingBlankMaterialNumber,
+    p.CoatingDate,
+    p.CoatingShift,
+    p.Time_RHData_Taken,
+    p.Conveyor_RH,
+    p.RHData_Temperature,
+    p.Roller_Coater,
+    p.SEP_1A,
+    p.SEP_10A,
+    p.SEP_1A_PostBake,
+    p.SEP_10A_PostBake,
+    p.Ti_Heat,
+    p.Ti_Supplier,
+    p.CoatingJobList,
+    pr.*
+FROM dbo.SampleDetails sd
+LEFT JOIN dbo.ProductionData p
+    ON sd.SampleIDKey = p.SampleIDKey
+LEFT JOIN dbo.ProfileData pr
+    ON p.ProfileID = pr.ProfileID
+INNER JOIN dbo.SampleID si
+    ON sd.SampleIDKey = si.ID
+WHERE si.SampleID = @SampleID</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="SampleIDKey">
+          <rd:TypeName>System.Int32</rd:TypeName>
+          <DataField>SampleIDKey</DataField>
+        </Field>
+        <Field Name="RackNumber">
+          <rd:TypeName>System.Int32</rd:TypeName>
+          <DataField>RackNumber</DataField>
+        </Field>
+        <Field Name="RectifierNumber">
+          <rd:TypeName>System.Int32</rd:TypeName>
+          <DataField>RectifierNumber</DataField>
+        </Field>
+        <Field Name="Project">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>Project</DataField>
+        </Field>
+        <Field Name="SampleDescription">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>SampleDescription</DataField>
+        </Field>
+        <Field Name="Init_XRF_Ru1">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Init_XRF_Ru1</DataField>
+        </Field>
+        <Field Name="Init_XRF_Ru2">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Init_XRF_Ru2</DataField>
+        </Field>
+        <Field Name="Init_XRF_Ru3">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Init_XRF_Ru3</DataField>
+        </Field>
+        <Field Name="Init_XRF_Ru_AVG">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Init_XRF_Ru_AVG</DataField>
+        </Field>
+        <Field Name="Init_SEP_1A">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Init_SEP_1A</DataField>
+        </Field>
+        <Field Name="Init_SEP_10A">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Init_SEP_10A</DataField>
+        </Field>
+        <Field Name="CellStatus">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>CellStatus</DataField>
+        </Field>
+        <Field Name="OperationalHours">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>OperationalHours</DataField>
+        </Field>
+        <Field Name="StartDate">
+          <rd:TypeName>System.DateTime</rd:TypeName>
+          <DataField>StartDate</DataField>
+        </Field>
+        <Field Name="FailDate">
+          <rd:TypeName>System.DateTime</rd:TypeName>
+          <DataField>FailDate</DataField>
+        </Field>
+        <Field Name="Final_XRF_Ru1">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Final_XRF_Ru1</DataField>
+        </Field>
+        <Field Name="Final_XRF_Ru2">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Final_XRF_Ru2</DataField>
+        </Field>
+        <Field Name="Final_XRF_Ru3">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Final_XRF_Ru3</DataField>
+        </Field>
+        <Field Name="Final_XRF_Ru_AVG">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Final_XRF_Ru_AVG</DataField>
+        </Field>
+        <Field Name="Final_SEP_1A">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Final_SEP_1A</DataField>
+        </Field>
+        <Field Name="Final_SEP_10A">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Final_SEP_10A</DataField>
+        </Field>
+        <Field Name="FinalNotes">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>FinalNotes</DataField>
+        </Field>
+        <Field Name="Coating">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>Coating</DataField>
+        </Field>
+        <Field Name="ExpectedRuntime">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>ExpectedRuntime</DataField>
+        </Field>
+        <Field Name="CoatingBlankMaterialNumber">
+          <rd:TypeName>System.Int32</rd:TypeName>
+          <DataField>CoatingBlankMaterialNumber</DataField>
+        </Field>
+        <Field Name="CoatingDate">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>CoatingDate</DataField>
+        </Field>
+        <Field Name="CoatingShift">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>CoatingShift</DataField>
+        </Field>
+        <Field Name="Time_RHData_Taken">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>Time_RHData_Taken</DataField>
+        </Field>
+        <Field Name="Conveyor_RH">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>Conveyor_RH</DataField>
+        </Field>
+        <Field Name="RHData_Temperature">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>RHData_Temperature</DataField>
+        </Field>
+        <Field Name="Roller_Coater">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>Roller_Coater</DataField>
+        </Field>
+        <Field Name="SEP_1A">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>SEP_1A</DataField>
+        </Field>
+        <Field Name="SEP_10A">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>SEP_10A</DataField>
+        </Field>
+        <Field Name="SEP_1A_PostBake">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>SEP_1A_PostBake</DataField>
+        </Field>
+        <Field Name="SEP_10A_PostBake">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>SEP_10A_PostBake</DataField>
+        </Field>
+        <Field Name="Ti_Heat">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Ti_Heat</DataField>
+        </Field>
+        <Field Name="Ti_Supplier">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>Ti_Supplier</DataField>
+        </Field>
+        <Field Name="CoatingJobList">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>CoatingJobList</DataField>
+        </Field>
+        <Field Name="ProfileID">
+          <rd:TypeName>System.Int32</rd:TypeName>
+          <DataField>ProfileID</DataField>
+        </Field>
+        <Field Name="SampleProfile">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>SampleProfile</DataField>
+        </Field>
+        <Field Name="AvgCureTime">
+          <rd:TypeName>System.TimeSpan</rd:TypeName>
+          <DataField>AvgCureTime</DataField>
+        </Field>
+        <Field Name="MinCureTime">
+          <rd:TypeName>System.TimeSpan</rd:TypeName>
+          <DataField>MinCureTime</DataField>
+        </Field>
+        <Field Name="MaxCureTime">
+          <rd:TypeName>System.TimeSpan</rd:TypeName>
+          <DataField>MaxCureTime</DataField>
+        </Field>
+        <Field Name="Ch1_Cure_Temp">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Ch1_Cure_Temp</DataField>
+        </Field>
+        <Field Name="Ch2_Cure_Temp">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Ch2_Cure_Temp</DataField>
+        </Field>
+        <Field Name="Ch3_Cure_Temp">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Ch3_Cure_Temp</DataField>
+        </Field>
+        <Field Name="Ch4_Cure_Temp">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Ch4_Cure_Temp</DataField>
+        </Field>
+        <Field Name="CH5_Cure_Temp">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>CH5_Cure_Temp</DataField>
+        </Field>
+        <Field Name="CH6_Cure_Temp">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>CH6_Cure_Temp</DataField>
+        </Field>
+        <Field Name="LOS_SideA_Min">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>LOS_SideA_Min</DataField>
+        </Field>
+        <Field Name="LOS_SideA_Max">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>LOS_SideA_Max</DataField>
+        </Field>
+        <Field Name="LOS_SideB_Min">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>LOS_SideB_Min</DataField>
+        </Field>
+        <Field Name="LOS_SideB_Max">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>LOS_SideB_Max</DataField>
+        </Field>
+        <Field Name="Blasting_RA_SideA">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Blasting_RA_SideA</DataField>
+        </Field>
+        <Field Name="Blasting_RA_SideB">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Blasting_RA_SideB</DataField>
+        </Field>
+        <Field Name="Blasting_RA_SideA_STDV">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Blasting_RA_SideA_STDV</DataField>
+        </Field>
+        <Field Name="Blasting_RA_SideB_STDV">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Blasting_RA_SideB_STDV</DataField>
+        </Field>
+        <Field Name="Grit_Removal_Etch_Ti_Counts">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Grit_Removal_Etch_Ti_Counts</DataField>
+        </Field>
+        <Field Name="Grit_Removal_Etch_Temperature">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Grit_Removal_Etch_Temperature</DataField>
+        </Field>
+        <Field Name="Grit_Removal_Etch_Acid_Concentration">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Grit_Removal_Etch_Acid_Concentration</DataField>
+        </Field>
+        <Field Name="Etch_Time">
+          <rd:TypeName>System.TimeSpan</rd:TypeName>
+          <DataField>Etch_Time</DataField>
+        </Field>
+        <Field Name="AVG_Creep_Time">
+          <rd:TypeName>System.TimeSpan</rd:TypeName>
+          <DataField>AVG_Creep_Time</DataField>
+        </Field>
+        <Field Name="AVG_Creep_Temp">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>AVG_Creep_Temp</DataField>
+        </Field>
+        <Field Name="Creep_Oven_Used">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Creep_Oven_Used</DataField>
+        </Field>
+        <Field Name="Creep_Oxygen_reading">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Creep_Oxygen_reading</DataField>
+        </Field>
+        <Field Name="Ti_Degreased">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Ti_Degreased</DataField>
+        </Field>
+        <Field Name="Note_Ti_Thickness">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Note_Ti_Thickness</DataField>
+        </Field>
+        <Field Name="RROI_Ti">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>RROI_Ti</DataField>
+        </Field>
+        <Field Name="Production_ROI">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Production_ROI</DataField>
+        </Field>
+        <Field Name="Final_Avg_Gain_SideA">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Final_Avg_Gain_SideA</DataField>
+        </Field>
+        <Field Name="Final_Avg_Gain_SideB">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Final_Avg_Gain_SideB</DataField>
+        </Field>
+        <Field Name="AvgCureTemp">
+          <Value>= (IIF(IsNothing(Fields!Ch1_Cure_Temp.Value), 0, Fields!Ch1_Cure_Temp.Value)
++  IIF(IsNothing(Fields!Ch2_Cure_Temp.Value), 0, Fields!Ch2_Cure_Temp.Value)
++  IIF(IsNothing(Fields!Ch3_Cure_Temp.Value), 0, Fields!Ch3_Cure_Temp.Value)
++  IIF(IsNothing(Fields!Ch4_Cure_Temp.Value), 0, Fields!Ch4_Cure_Temp.Value)
++  IIF(IsNothing(Fields!CH5_Cure_Temp.Value), 0, Fields!CH5_Cure_Temp.Value)
++  IIF(IsNothing(Fields!CH6_Cure_Temp.Value), 0, Fields!CH6_Cure_Temp.Value))
+/
+IIF(
+    (IIF(IsNothing(Fields!Ch1_Cure_Temp.Value), 0, 1)
++    IIF(IsNothing(Fields!Ch2_Cure_Temp.Value), 0, 1)
++    IIF(IsNothing(Fields!Ch3_Cure_Temp.Value), 0, 1)
++    IIF(IsNothing(Fields!Ch4_Cure_Temp.Value), 0, 1)
++    IIF(IsNothing(Fields!CH5_Cure_Temp.Value), 0, 1)
++    IIF(IsNothing(Fields!CH6_Cure_Temp.Value), 0, 1)) = 0,
+    Nothing,
+    (IIF(IsNothing(Fields!Ch1_Cure_Temp.Value), 0, 1)
++    IIF(IsNothing(Fields!Ch2_Cure_Temp.Value), 0, 1)
++    IIF(IsNothing(Fields!Ch3_Cure_Temp.Value), 0, 1)
++    IIF(IsNothing(Fields!Ch4_Cure_Temp.Value), 0, 1)
++    IIF(IsNothing(Fields!CH5_Cure_Temp.Value), 0, 1)
++    IIF(IsNothing(Fields!CH6_Cure_Temp.Value), 0, 1))
+)</Value>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="PoolsData">
+      <Query>
+        <DataSourceName>SQL</DataSourceName>
+        <QueryParameters>
+          <QueryParameter Name="@SampleID">
+            <Value>=Parameters!SampleID.Value</Value>
+          </QueryParameter>
+        </QueryParameters>
+        <CommandText>SELECT pl.*
+FROM dbo.PoolsDailyLog pl
+INNER JOIN (
+    SELECT 
+        sd.RackNumber,
+        sd.StartDate,
+        sd.OperationalHours
+    FROM dbo.SampleDetails sd
+    INNER JOIN dbo.SampleID si 
+        ON sd.SampleIDKey = si.ID
+    WHERE si.SampleID = @SampleID
+) sd ON pl.Tank = sd.RackNumber
+WHERE pl.Date &gt;= CAST(sd.StartDate AS DATETIME)
+  AND pl.Date &lt;= DATEADD(hour, sd.OperationalHours, CAST(sd.StartDate AS DATETIME))</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="Tank">
+          <rd:TypeName>System.Int32</rd:TypeName>
+          <DataField>Tank</DataField>
+        </Field>
+        <Field Name="Date">
+          <rd:TypeName>System.DateTime</rd:TypeName>
+          <DataField>Date</DataField>
+        </Field>
+        <Field Name="Time">
+          <rd:TypeName>System.TimeSpan</rd:TypeName>
+          <DataField>Time</DataField>
+        </Field>
+        <Field Name="NaCl_Level">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>NaCl_Level</DataField>
+        </Field>
+        <Field Name="Free_Chlorine">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Free_Chlorine</DataField>
+        </Field>
+        <Field Name="pH_Digital">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>pH_Digital</DataField>
+        </Field>
+        <Field Name="pH_Test_Strip">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>pH_Test_Strip</DataField>
+        </Field>
+        <Field Name="Temperature_degreesF">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Temperature_degreesF</DataField>
+        </Field>
+        <Field Name="Urea_Flow_Rate">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Urea_Flow_Rate</DataField>
+        </Field>
+        <Field Name="Brine_to_Add">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Brine_to_Add</DataField>
+        </Field>
+        <Field Name="Voltage_Of_Standard">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Voltage_Of_Standard</DataField>
+        </Field>
+        <Field Name="Conductivity">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>Conductivity</DataField>
+        </Field>
+        <Field Name="TDS">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>TDS</DataField>
+        </Field>
+        <Field Name="Notes">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>Notes</DataField>
+        </Field>
+        <Field Name="ActiveCellsCount">
+          <rd:TypeName>System.Int32</rd:TypeName>
+          <DataField>ActiveCellsCount</DataField>
+        </Field>
+        <Field Name="FilterHousingPressure">
+          <rd:TypeName>System.Double</rd:TypeName>
+          <DataField>FilterHousingPressure</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Textbox Name="ReportTitle">
+            <rd:WatermarkTextbox>Title</rd:WatermarkTextbox>
+            <rd:DefaultName>ReportTitle</rd:DefaultName>
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Parameters!SampleID.Value</Value>
+                    <Style>
+                      <FontFamily>Segoe UI Light</FontFamily>
+                      <FontSize>28pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value> Report</Value>
+                    <Style>
+                      <FontFamily>Segoe UI Light</FontFamily>
+                      <FontSize>28pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Left>0.47917in</Left>
+            <Height>0.64583in</Height>
+            <Width>7.02083in</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <VerticalAlign>Middle</VerticalAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Image Name="DeNoraLogo">
+            <Source>Embedded</Source>
+            <Value>DeNoraLogo</Value>
+            <Sizing>FitProportional</Sizing>
+            <Height>0.64583in</Height>
+            <Width>2.02083in</Width>
+            <ZIndex>1</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Image>
+          <Textbox Name="Textbox1">
+            <rd:DefaultName>Textbox1</rd:DefaultName>
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Production Data
+</Value>
+                    <Style>
+                      <FontSize>14pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>Production Batch ID: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!ProfileID.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Coating: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!Coating.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Coating Job List: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!CoatingJobList.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Coating Date: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!CoatingDate.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Roller Coater Used: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!Roller_Coater.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Cure Temperature: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!AvgCureTemp.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Cure Time: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!AvgCureTime.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Relative Humidity: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!Conveyor_RH.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Ambient Temperature: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!RHData_Temperature.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+
+Operational Data
+</Value>
+                    <Style>
+                      <FontSize>14pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>Expected Hours Online: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!ExpectedRuntime.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Actual Hours Online: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!OperationalHours.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Cell Status: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!CellStatus.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Rack Number: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!RackNumber.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Sample Start Date: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!StartDate.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Sample Fail Date: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!FailDate.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Initial XRF Average: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!Init_XRF_Ru_AVG.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Final XRF Average: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!Final_XRF_Ru_AVG.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Initial SEP 1A: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!Init_SEP_1A.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Initial SEP 10A: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!Init_SEP_10A.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Final SEP 1A: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!Final_SEP_1A.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>
+Final SEP 10A: </Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!Final_SEP_10A.Value, "SampleData")</Value>
+                    <Style>
+                      <FontWeight>Normal</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.67361in</Top>
+            <Height>4.40625in</Height>
+            <Width>7.5in</Width>
+            <ZIndex>2</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Chart Name="Chart1">
+            <ChartCategoryHierarchy>
+              <ChartMembers>
+                <ChartMember>
+                  <Group Name="Chart1_CategoryGroup">
+                    <GroupExpressions>
+                      <GroupExpression>=Fields!Date.Value</GroupExpression>
+                    </GroupExpressions>
+                  </Group>
+                  <SortExpressions>
+                    <SortExpression>
+                      <Value>=Fields!Date.Value</Value>
+                    </SortExpression>
+                  </SortExpressions>
+                  <Label>=Fields!Date.Value</Label>
+                </ChartMember>
+              </ChartMembers>
+            </ChartCategoryHierarchy>
+            <ChartSeriesHierarchy>
+              <ChartMembers>
+                <ChartMember>
+                  <Label>p H Digital</Label>
+                </ChartMember>
+              </ChartMembers>
+            </ChartSeriesHierarchy>
+            <ChartData>
+              <ChartSeriesCollection>
+                <ChartSeries Name="pH_Digital">
+                  <ChartDataPoints>
+                    <ChartDataPoint>
+                      <ChartDataPointValues>
+                        <Y>=Avg(Fields!pH_Digital.Value)</Y>
+                      </ChartDataPointValues>
+                      <ChartDataLabel>
+                        <Style />
+                      </ChartDataLabel>
+                      <Style>
+                        <Color>Green</Color>
+                      </Style>
+                      <ChartMarker>
+                        <Style>
+                          <Color>Green</Color>
+                        </Style>
+                      </ChartMarker>
+                      <DataElementOutput>Output</DataElementOutput>
+                    </ChartDataPoint>
+                  </ChartDataPoints>
+                  <Type>Line</Type>
+                  <Style />
+                  <ChartEmptyPoints>
+                    <Style />
+                    <ChartMarker>
+                      <Style />
+                    </ChartMarker>
+                    <ChartDataLabel>
+                      <Style />
+                    </ChartDataLabel>
+                  </ChartEmptyPoints>
+                  <ValueAxisName>Primary</ValueAxisName>
+                  <CategoryAxisName>Primary</CategoryAxisName>
+                  <ChartSmartLabel>
+                    <CalloutLineColor>Black</CalloutLineColor>
+                    <MinMovingDistance>0pt</MinMovingDistance>
+                  </ChartSmartLabel>
+                </ChartSeries>
+              </ChartSeriesCollection>
+            </ChartData>
+            <ChartAreas>
+              <ChartArea Name="Default">
+                <ChartCategoryAxes>
+                  <ChartAxis Name="Primary">
+                    <Style>
+                      <Border>
+                        <Color>Gainsboro</Color>
+                        <Style>None</Style>
+                      </Border>
+                      <FontSize>8pt</FontSize>
+                      <Color>#5c5c5c</Color>
+                    </Style>
+                    <ChartAxisTitle>
+                      <Caption />
+                      <Style>
+                        <FontSize>9pt</FontSize>
+                        <Color>#5c5c5c</Color>
+                      </Style>
+                    </ChartAxisTitle>
+                    <ChartMajorGridLines>
+                      <Enabled>False</Enabled>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                    </ChartMajorGridLines>
+                    <ChartMinorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>Dotted</Style>
+                        </Border>
+                      </Style>
+                    </ChartMinorGridLines>
+                    <ChartMajorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>None</Style>
+                        </Border>
+                      </Style>
+                    </ChartMajorTickMarks>
+                    <ChartMinorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                      <Length>0.5</Length>
+                    </ChartMinorTickMarks>
+                    <CrossAt>NaN</CrossAt>
+                    <Scalar>true</Scalar>
+                    <Minimum>NaN</Minimum>
+                    <Maximum>NaN</Maximum>
+                    <IncludeZero>false</IncludeZero>
+                    <ChartAxisScaleBreak>
+                      <Style />
+                    </ChartAxisScaleBreak>
+                  </ChartAxis>
+                  <ChartAxis Name="Secondary">
+                    <Style>
+                      <Border>
+                        <Color>Gainsboro</Color>
+                        <Style>None</Style>
+                      </Border>
+                      <FontSize>8pt</FontSize>
+                      <Color>#5c5c5c</Color>
+                    </Style>
+                    <ChartAxisTitle>
+                      <Caption />
+                      <Style>
+                        <FontSize>9pt</FontSize>
+                        <Color>#5c5c5c</Color>
+                      </Style>
+                    </ChartAxisTitle>
+                    <ChartMajorGridLines>
+                      <Enabled>False</Enabled>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                    </ChartMajorGridLines>
+                    <ChartMinorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>Dotted</Style>
+                        </Border>
+                      </Style>
+                    </ChartMinorGridLines>
+                    <ChartMajorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>None</Style>
+                        </Border>
+                      </Style>
+                    </ChartMajorTickMarks>
+                    <ChartMinorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                      <Length>0.5</Length>
+                    </ChartMinorTickMarks>
+                    <CrossAt>NaN</CrossAt>
+                    <Location>Opposite</Location>
+                    <Minimum>NaN</Minimum>
+                    <Maximum>NaN</Maximum>
+                    <ChartAxisScaleBreak>
+                      <Style />
+                    </ChartAxisScaleBreak>
+                  </ChartAxis>
+                </ChartCategoryAxes>
+                <ChartValueAxes>
+                  <ChartAxis Name="Primary">
+                    <Style>
+                      <Border>
+                        <Color>Gainsboro</Color>
+                        <Style>None</Style>
+                      </Border>
+                      <FontSize>8pt</FontSize>
+                      <Color>#5c5c5c</Color>
+                    </Style>
+                    <ChartAxisTitle>
+                      <Caption />
+                      <Style>
+                        <FontSize>9pt</FontSize>
+                        <Color>#5c5c5c</Color>
+                      </Style>
+                    </ChartAxisTitle>
+                    <ChartMajorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                    </ChartMajorGridLines>
+                    <ChartMinorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>Dotted</Style>
+                        </Border>
+                      </Style>
+                    </ChartMinorGridLines>
+                    <ChartMajorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>None</Style>
+                        </Border>
+                      </Style>
+                    </ChartMajorTickMarks>
+                    <ChartMinorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                      <Length>0.5</Length>
+                    </ChartMinorTickMarks>
+                    <CrossAt>NaN</CrossAt>
+                    <Minimum>NaN</Minimum>
+                    <Maximum>NaN</Maximum>
+                    <ChartAxisScaleBreak>
+                      <Style />
+                    </ChartAxisScaleBreak>
+                  </ChartAxis>
+                  <ChartAxis Name="Secondary">
+                    <Style>
+                      <Border>
+                        <Color>Gainsboro</Color>
+                        <Style>None</Style>
+                      </Border>
+                      <FontSize>8pt</FontSize>
+                      <Color>#5c5c5c</Color>
+                    </Style>
+                    <ChartAxisTitle>
+                      <Caption />
+                      <Style>
+                        <FontSize>9pt</FontSize>
+                        <Color>#5c5c5c</Color>
+                      </Style>
+                    </ChartAxisTitle>
+                    <ChartMajorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                    </ChartMajorGridLines>
+                    <ChartMinorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>Dotted</Style>
+                        </Border>
+                      </Style>
+                    </ChartMinorGridLines>
+                    <ChartMajorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>None</Style>
+                        </Border>
+                      </Style>
+                    </ChartMajorTickMarks>
+                    <ChartMinorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                      <Length>0.5</Length>
+                    </ChartMinorTickMarks>
+                    <CrossAt>NaN</CrossAt>
+                    <Location>Opposite</Location>
+                    <Minimum>NaN</Minimum>
+                    <Maximum>NaN</Maximum>
+                    <ChartAxisScaleBreak>
+                      <Style />
+                    </ChartAxisScaleBreak>
+                  </ChartAxis>
+                </ChartValueAxes>
+                <Style>
+                  <BackgroundColor>#00ffffff</BackgroundColor>
+                  <BackgroundGradientType>None</BackgroundGradientType>
+                </Style>
+              </ChartArea>
+            </ChartAreas>
+            <ChartLegends>
+              <ChartLegend Name="Default">
+                <Style>
+                  <BackgroundGradientType>None</BackgroundGradientType>
+                  <FontSize>8pt</FontSize>
+                </Style>
+                <Position>TopLeft</Position>
+                <ChartLegendTitle>
+                  <Caption />
+                  <Style>
+                    <FontSize>8pt</FontSize>
+                    <FontWeight>Bold</FontWeight>
+                    <TextAlign>Center</TextAlign>
+                  </Style>
+                </ChartLegendTitle>
+                <HeaderSeparatorColor>Black</HeaderSeparatorColor>
+                <ColumnSeparatorColor>Black</ColumnSeparatorColor>
+              </ChartLegend>
+            </ChartLegends>
+            <ChartTitles>
+              <ChartTitle Name="Default">
+                <Caption>Tank pH vs Date</Caption>
+                <Style>
+                  <BackgroundGradientType>None</BackgroundGradientType>
+                  <FontSize>9pt</FontSize>
+                  <FontWeight>Normal</FontWeight>
+                  <TextAlign>Left</TextAlign>
+                  <VerticalAlign>Top</VerticalAlign>
+                  <Color>#a6a6a6</Color>
+                </Style>
+                <Position>TopLeft</Position>
+              </ChartTitle>
+            </ChartTitles>
+            <Palette>Pacific</Palette>
+            <ChartBorderSkin>
+              <Style>
+                <BackgroundColor>Gray</BackgroundColor>
+                <BackgroundGradientType>None</BackgroundGradientType>
+                <Color>White</Color>
+              </Style>
+            </ChartBorderSkin>
+            <ChartNoDataMessage Name="NoDataMessage">
+              <Caption>No Data Available</Caption>
+              <Style>
+                <BackgroundGradientType>None</BackgroundGradientType>
+                <FontWeight>Bold</FontWeight>
+                <TextAlign>General</TextAlign>
+                <VerticalAlign>Top</VerticalAlign>
+              </Style>
+            </ChartNoDataMessage>
+            <DataSetName>PoolsData</DataSetName>
+            <Top>5.10764in</Top>
+            <Height>1.81819in</Height>
+            <Width>7.5in</Width>
+            <ZIndex>3</ZIndex>
+            <Style>
+              <Border>
+                <Color>LightGrey</Color>
+                <Style>None</Style>
+              </Border>
+              <BackgroundColor>White</BackgroundColor>
+              <BackgroundGradientType>None</BackgroundGradientType>
+            </Style>
+          </Chart>
+          <Chart Name="Chart2">
+            <ChartCategoryHierarchy>
+              <ChartMembers>
+                <ChartMember>
+                  <Group Name="Chart1_CategoryGroup2">
+                    <GroupExpressions>
+                      <GroupExpression>=Fields!Date.Value</GroupExpression>
+                    </GroupExpressions>
+                  </Group>
+                  <SortExpressions>
+                    <SortExpression>
+                      <Value>=Fields!Date.Value</Value>
+                    </SortExpression>
+                  </SortExpressions>
+                  <Label>=Fields!Date.Value</Label>
+                </ChartMember>
+              </ChartMembers>
+            </ChartCategoryHierarchy>
+            <ChartSeriesHierarchy>
+              <ChartMembers>
+                <ChartMember>
+                  <Label>Na Cl Level</Label>
+                </ChartMember>
+              </ChartMembers>
+            </ChartSeriesHierarchy>
+            <ChartData>
+              <ChartSeriesCollection>
+                <ChartSeries Name="pH_Digital">
+                  <ChartDataPoints>
+                    <ChartDataPoint>
+                      <ChartDataPointValues>
+                        <Y>=Avg(Fields!NaCl_Level.Value)</Y>
+                      </ChartDataPointValues>
+                      <ChartDataLabel>
+                        <Style />
+                      </ChartDataLabel>
+                      <Style>
+                        <Color>Green</Color>
+                      </Style>
+                      <ChartMarker>
+                        <Style>
+                          <Color>Green</Color>
+                        </Style>
+                      </ChartMarker>
+                      <DataElementOutput>Output</DataElementOutput>
+                    </ChartDataPoint>
+                  </ChartDataPoints>
+                  <Type>Line</Type>
+                  <Style />
+                  <ChartEmptyPoints>
+                    <Style />
+                    <ChartMarker>
+                      <Style />
+                    </ChartMarker>
+                    <ChartDataLabel>
+                      <Style />
+                    </ChartDataLabel>
+                  </ChartEmptyPoints>
+                  <ValueAxisName>Primary</ValueAxisName>
+                  <CategoryAxisName>Primary</CategoryAxisName>
+                  <ChartSmartLabel>
+                    <CalloutLineColor>Black</CalloutLineColor>
+                    <MinMovingDistance>0pt</MinMovingDistance>
+                  </ChartSmartLabel>
+                </ChartSeries>
+              </ChartSeriesCollection>
+            </ChartData>
+            <ChartAreas>
+              <ChartArea Name="Default">
+                <ChartCategoryAxes>
+                  <ChartAxis Name="Primary">
+                    <Style>
+                      <Border>
+                        <Color>Gainsboro</Color>
+                        <Style>None</Style>
+                      </Border>
+                      <FontSize>8pt</FontSize>
+                      <Color>#5c5c5c</Color>
+                    </Style>
+                    <ChartAxisTitle>
+                      <Caption />
+                      <Style>
+                        <FontSize>9pt</FontSize>
+                        <Color>#5c5c5c</Color>
+                      </Style>
+                    </ChartAxisTitle>
+                    <ChartMajorGridLines>
+                      <Enabled>False</Enabled>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                    </ChartMajorGridLines>
+                    <ChartMinorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>Dotted</Style>
+                        </Border>
+                      </Style>
+                    </ChartMinorGridLines>
+                    <ChartMajorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>None</Style>
+                        </Border>
+                      </Style>
+                    </ChartMajorTickMarks>
+                    <ChartMinorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                      <Length>0.5</Length>
+                    </ChartMinorTickMarks>
+                    <CrossAt>NaN</CrossAt>
+                    <Scalar>true</Scalar>
+                    <Minimum>NaN</Minimum>
+                    <Maximum>NaN</Maximum>
+                    <IncludeZero>false</IncludeZero>
+                    <ChartAxisScaleBreak>
+                      <Style />
+                    </ChartAxisScaleBreak>
+                  </ChartAxis>
+                  <ChartAxis Name="Secondary">
+                    <Style>
+                      <Border>
+                        <Color>Gainsboro</Color>
+                        <Style>None</Style>
+                      </Border>
+                      <FontSize>8pt</FontSize>
+                      <Color>#5c5c5c</Color>
+                    </Style>
+                    <ChartAxisTitle>
+                      <Caption />
+                      <Style>
+                        <FontSize>9pt</FontSize>
+                        <Color>#5c5c5c</Color>
+                      </Style>
+                    </ChartAxisTitle>
+                    <ChartMajorGridLines>
+                      <Enabled>False</Enabled>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                    </ChartMajorGridLines>
+                    <ChartMinorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>Dotted</Style>
+                        </Border>
+                      </Style>
+                    </ChartMinorGridLines>
+                    <ChartMajorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>None</Style>
+                        </Border>
+                      </Style>
+                    </ChartMajorTickMarks>
+                    <ChartMinorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                      <Length>0.5</Length>
+                    </ChartMinorTickMarks>
+                    <CrossAt>NaN</CrossAt>
+                    <Location>Opposite</Location>
+                    <Minimum>NaN</Minimum>
+                    <Maximum>NaN</Maximum>
+                    <ChartAxisScaleBreak>
+                      <Style />
+                    </ChartAxisScaleBreak>
+                  </ChartAxis>
+                </ChartCategoryAxes>
+                <ChartValueAxes>
+                  <ChartAxis Name="Primary">
+                    <Style>
+                      <Border>
+                        <Color>Gainsboro</Color>
+                        <Style>None</Style>
+                      </Border>
+                      <FontSize>8pt</FontSize>
+                      <Color>#5c5c5c</Color>
+                    </Style>
+                    <ChartAxisTitle>
+                      <Caption />
+                      <Style>
+                        <FontSize>9pt</FontSize>
+                        <Color>#5c5c5c</Color>
+                      </Style>
+                    </ChartAxisTitle>
+                    <ChartMajorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                    </ChartMajorGridLines>
+                    <ChartMinorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>Dotted</Style>
+                        </Border>
+                      </Style>
+                    </ChartMinorGridLines>
+                    <ChartMajorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>None</Style>
+                        </Border>
+                      </Style>
+                    </ChartMajorTickMarks>
+                    <ChartMinorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                      <Length>0.5</Length>
+                    </ChartMinorTickMarks>
+                    <CrossAt>NaN</CrossAt>
+                    <Minimum>NaN</Minimum>
+                    <Maximum>NaN</Maximum>
+                    <ChartAxisScaleBreak>
+                      <Style />
+                    </ChartAxisScaleBreak>
+                  </ChartAxis>
+                  <ChartAxis Name="Secondary">
+                    <Style>
+                      <Border>
+                        <Color>Gainsboro</Color>
+                        <Style>None</Style>
+                      </Border>
+                      <FontSize>8pt</FontSize>
+                      <Color>#5c5c5c</Color>
+                    </Style>
+                    <ChartAxisTitle>
+                      <Caption />
+                      <Style>
+                        <FontSize>9pt</FontSize>
+                        <Color>#5c5c5c</Color>
+                      </Style>
+                    </ChartAxisTitle>
+                    <ChartMajorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                    </ChartMajorGridLines>
+                    <ChartMinorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>Dotted</Style>
+                        </Border>
+                      </Style>
+                    </ChartMinorGridLines>
+                    <ChartMajorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>None</Style>
+                        </Border>
+                      </Style>
+                    </ChartMajorTickMarks>
+                    <ChartMinorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                      <Length>0.5</Length>
+                    </ChartMinorTickMarks>
+                    <CrossAt>NaN</CrossAt>
+                    <Location>Opposite</Location>
+                    <Minimum>NaN</Minimum>
+                    <Maximum>NaN</Maximum>
+                    <ChartAxisScaleBreak>
+                      <Style />
+                    </ChartAxisScaleBreak>
+                  </ChartAxis>
+                </ChartValueAxes>
+                <Style>
+                  <BackgroundColor>#00ffffff</BackgroundColor>
+                  <BackgroundGradientType>None</BackgroundGradientType>
+                </Style>
+              </ChartArea>
+            </ChartAreas>
+            <ChartLegends>
+              <ChartLegend Name="Default">
+                <Style>
+                  <BackgroundGradientType>None</BackgroundGradientType>
+                  <FontSize>8pt</FontSize>
+                </Style>
+                <Position>TopLeft</Position>
+                <ChartLegendTitle>
+                  <Caption />
+                  <Style>
+                    <FontSize>8pt</FontSize>
+                    <FontWeight>Bold</FontWeight>
+                    <TextAlign>Center</TextAlign>
+                  </Style>
+                </ChartLegendTitle>
+                <HeaderSeparatorColor>Black</HeaderSeparatorColor>
+                <ColumnSeparatorColor>Black</ColumnSeparatorColor>
+              </ChartLegend>
+            </ChartLegends>
+            <ChartTitles>
+              <ChartTitle Name="Default">
+                <Caption>Tank pH vs Date</Caption>
+                <Style>
+                  <BackgroundGradientType>None</BackgroundGradientType>
+                  <FontSize>9pt</FontSize>
+                  <FontWeight>Normal</FontWeight>
+                  <TextAlign>Left</TextAlign>
+                  <VerticalAlign>Top</VerticalAlign>
+                  <Color>#a6a6a6</Color>
+                </Style>
+                <Position>TopLeft</Position>
+              </ChartTitle>
+            </ChartTitles>
+            <Palette>Pacific</Palette>
+            <ChartBorderSkin>
+              <Style>
+                <BackgroundColor>Gray</BackgroundColor>
+                <BackgroundGradientType>None</BackgroundGradientType>
+                <Color>White</Color>
+              </Style>
+            </ChartBorderSkin>
+            <ChartNoDataMessage Name="NoDataMessage">
+              <Caption>No Data Available</Caption>
+              <Style>
+                <BackgroundGradientType>None</BackgroundGradientType>
+                <FontWeight>Bold</FontWeight>
+                <TextAlign>General</TextAlign>
+                <VerticalAlign>Top</VerticalAlign>
+              </Style>
+            </ChartNoDataMessage>
+            <DataSetName>PoolsData</DataSetName>
+            <Top>6.93972in</Top>
+            <Height>1.78695in</Height>
+            <Width>7.5in</Width>
+            <ZIndex>4</ZIndex>
+            <Style>
+              <Border>
+                <Color>LightGrey</Color>
+                <Style>None</Style>
+              </Border>
+              <BackgroundColor>White</BackgroundColor>
+              <BackgroundGradientType>None</BackgroundGradientType>
+            </Style>
+          </Chart>
+          <Chart Name="Chart3">
+            <ChartCategoryHierarchy>
+              <ChartMembers>
+                <ChartMember>
+                  <Group Name="Chart1_CategoryGroup3">
+                    <GroupExpressions>
+                      <GroupExpression>=Fields!Date.Value</GroupExpression>
+                    </GroupExpressions>
+                  </Group>
+                  <SortExpressions>
+                    <SortExpression>
+                      <Value>=Fields!Date.Value</Value>
+                    </SortExpression>
+                  </SortExpressions>
+                  <Label>=Fields!Date.Value</Label>
+                </ChartMember>
+              </ChartMembers>
+            </ChartCategoryHierarchy>
+            <ChartSeriesHierarchy>
+              <ChartMembers>
+                <ChartMember>
+                  <Label>Free Chlorine</Label>
+                </ChartMember>
+              </ChartMembers>
+            </ChartSeriesHierarchy>
+            <ChartData>
+              <ChartSeriesCollection>
+                <ChartSeries Name="pH_Digital">
+                  <ChartDataPoints>
+                    <ChartDataPoint>
+                      <ChartDataPointValues>
+                        <Y>=Avg(Fields!Free_Chlorine.Value)</Y>
+                      </ChartDataPointValues>
+                      <ChartDataLabel>
+                        <Style />
+                      </ChartDataLabel>
+                      <Style>
+                        <Color>Green</Color>
+                      </Style>
+                      <ChartMarker>
+                        <Style>
+                          <Color>Green</Color>
+                        </Style>
+                      </ChartMarker>
+                      <DataElementOutput>Output</DataElementOutput>
+                    </ChartDataPoint>
+                  </ChartDataPoints>
+                  <Type>Line</Type>
+                  <Style />
+                  <ChartEmptyPoints>
+                    <Style />
+                    <ChartMarker>
+                      <Style />
+                    </ChartMarker>
+                    <ChartDataLabel>
+                      <Style />
+                    </ChartDataLabel>
+                  </ChartEmptyPoints>
+                  <ValueAxisName>Primary</ValueAxisName>
+                  <CategoryAxisName>Primary</CategoryAxisName>
+                  <ChartSmartLabel>
+                    <CalloutLineColor>Black</CalloutLineColor>
+                    <MinMovingDistance>0pt</MinMovingDistance>
+                  </ChartSmartLabel>
+                </ChartSeries>
+              </ChartSeriesCollection>
+            </ChartData>
+            <ChartAreas>
+              <ChartArea Name="Default">
+                <ChartCategoryAxes>
+                  <ChartAxis Name="Primary">
+                    <Style>
+                      <Border>
+                        <Color>Gainsboro</Color>
+                        <Style>None</Style>
+                      </Border>
+                      <FontSize>8pt</FontSize>
+                      <Color>#5c5c5c</Color>
+                    </Style>
+                    <ChartAxisTitle>
+                      <Caption />
+                      <Style>
+                        <FontSize>9pt</FontSize>
+                        <Color>#5c5c5c</Color>
+                      </Style>
+                    </ChartAxisTitle>
+                    <ChartMajorGridLines>
+                      <Enabled>False</Enabled>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                    </ChartMajorGridLines>
+                    <ChartMinorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>Dotted</Style>
+                        </Border>
+                      </Style>
+                    </ChartMinorGridLines>
+                    <ChartMajorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>None</Style>
+                        </Border>
+                      </Style>
+                    </ChartMajorTickMarks>
+                    <ChartMinorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                      <Length>0.5</Length>
+                    </ChartMinorTickMarks>
+                    <CrossAt>NaN</CrossAt>
+                    <Scalar>true</Scalar>
+                    <Minimum>NaN</Minimum>
+                    <Maximum>NaN</Maximum>
+                    <IncludeZero>false</IncludeZero>
+                    <ChartAxisScaleBreak>
+                      <Style />
+                    </ChartAxisScaleBreak>
+                  </ChartAxis>
+                  <ChartAxis Name="Secondary">
+                    <Style>
+                      <Border>
+                        <Color>Gainsboro</Color>
+                        <Style>None</Style>
+                      </Border>
+                      <FontSize>8pt</FontSize>
+                      <Color>#5c5c5c</Color>
+                    </Style>
+                    <ChartAxisTitle>
+                      <Caption />
+                      <Style>
+                        <FontSize>9pt</FontSize>
+                        <Color>#5c5c5c</Color>
+                      </Style>
+                    </ChartAxisTitle>
+                    <ChartMajorGridLines>
+                      <Enabled>False</Enabled>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                    </ChartMajorGridLines>
+                    <ChartMinorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>Dotted</Style>
+                        </Border>
+                      </Style>
+                    </ChartMinorGridLines>
+                    <ChartMajorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>None</Style>
+                        </Border>
+                      </Style>
+                    </ChartMajorTickMarks>
+                    <ChartMinorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                      <Length>0.5</Length>
+                    </ChartMinorTickMarks>
+                    <CrossAt>NaN</CrossAt>
+                    <Location>Opposite</Location>
+                    <Minimum>NaN</Minimum>
+                    <Maximum>NaN</Maximum>
+                    <ChartAxisScaleBreak>
+                      <Style />
+                    </ChartAxisScaleBreak>
+                  </ChartAxis>
+                </ChartCategoryAxes>
+                <ChartValueAxes>
+                  <ChartAxis Name="Primary">
+                    <Style>
+                      <Border>
+                        <Color>Gainsboro</Color>
+                        <Style>None</Style>
+                      </Border>
+                      <FontSize>8pt</FontSize>
+                      <Color>#5c5c5c</Color>
+                    </Style>
+                    <ChartAxisTitle>
+                      <Caption />
+                      <Style>
+                        <FontSize>9pt</FontSize>
+                        <Color>#5c5c5c</Color>
+                      </Style>
+                    </ChartAxisTitle>
+                    <ChartMajorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                    </ChartMajorGridLines>
+                    <ChartMinorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>Dotted</Style>
+                        </Border>
+                      </Style>
+                    </ChartMinorGridLines>
+                    <ChartMajorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>None</Style>
+                        </Border>
+                      </Style>
+                    </ChartMajorTickMarks>
+                    <ChartMinorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                      <Length>0.5</Length>
+                    </ChartMinorTickMarks>
+                    <CrossAt>NaN</CrossAt>
+                    <Minimum>NaN</Minimum>
+                    <Maximum>NaN</Maximum>
+                    <ChartAxisScaleBreak>
+                      <Style />
+                    </ChartAxisScaleBreak>
+                  </ChartAxis>
+                  <ChartAxis Name="Secondary">
+                    <Style>
+                      <Border>
+                        <Color>Gainsboro</Color>
+                        <Style>None</Style>
+                      </Border>
+                      <FontSize>8pt</FontSize>
+                      <Color>#5c5c5c</Color>
+                    </Style>
+                    <ChartAxisTitle>
+                      <Caption />
+                      <Style>
+                        <FontSize>9pt</FontSize>
+                        <Color>#5c5c5c</Color>
+                      </Style>
+                    </ChartAxisTitle>
+                    <ChartMajorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                    </ChartMajorGridLines>
+                    <ChartMinorGridLines>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>Dotted</Style>
+                        </Border>
+                      </Style>
+                    </ChartMinorGridLines>
+                    <ChartMajorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                          <Style>None</Style>
+                        </Border>
+                      </Style>
+                    </ChartMajorTickMarks>
+                    <ChartMinorTickMarks>
+                      <Style>
+                        <Border>
+                          <Color>Gainsboro</Color>
+                        </Border>
+                      </Style>
+                      <Length>0.5</Length>
+                    </ChartMinorTickMarks>
+                    <CrossAt>NaN</CrossAt>
+                    <Location>Opposite</Location>
+                    <Minimum>NaN</Minimum>
+                    <Maximum>NaN</Maximum>
+                    <ChartAxisScaleBreak>
+                      <Style />
+                    </ChartAxisScaleBreak>
+                  </ChartAxis>
+                </ChartValueAxes>
+                <Style>
+                  <BackgroundColor>#00ffffff</BackgroundColor>
+                  <BackgroundGradientType>None</BackgroundGradientType>
+                </Style>
+              </ChartArea>
+            </ChartAreas>
+            <ChartLegends>
+              <ChartLegend Name="Default">
+                <Style>
+                  <BackgroundGradientType>None</BackgroundGradientType>
+                  <FontSize>8pt</FontSize>
+                </Style>
+                <Position>TopLeft</Position>
+                <ChartLegendTitle>
+                  <Caption />
+                  <Style>
+                    <FontSize>8pt</FontSize>
+                    <FontWeight>Bold</FontWeight>
+                    <TextAlign>Center</TextAlign>
+                  </Style>
+                </ChartLegendTitle>
+                <HeaderSeparatorColor>Black</HeaderSeparatorColor>
+                <ColumnSeparatorColor>Black</ColumnSeparatorColor>
+              </ChartLegend>
+            </ChartLegends>
+            <ChartTitles>
+              <ChartTitle Name="Default">
+                <Caption>Tank pH vs Date</Caption>
+                <Style>
+                  <BackgroundGradientType>None</BackgroundGradientType>
+                  <FontSize>9pt</FontSize>
+                  <FontWeight>Normal</FontWeight>
+                  <TextAlign>Left</TextAlign>
+                  <VerticalAlign>Top</VerticalAlign>
+                  <Color>#a6a6a6</Color>
+                </Style>
+                <Position>TopLeft</Position>
+              </ChartTitle>
+            </ChartTitles>
+            <Palette>Pacific</Palette>
+            <ChartBorderSkin>
+              <Style>
+                <BackgroundColor>Gray</BackgroundColor>
+                <BackgroundGradientType>None</BackgroundGradientType>
+                <Color>White</Color>
+              </Style>
+            </ChartBorderSkin>
+            <ChartNoDataMessage Name="NoDataMessage">
+              <Caption>No Data Available</Caption>
+              <Style>
+                <BackgroundGradientType>None</BackgroundGradientType>
+                <FontWeight>Bold</FontWeight>
+                <TextAlign>General</TextAlign>
+                <VerticalAlign>Top</VerticalAlign>
+              </Style>
+            </ChartNoDataMessage>
+            <DataSetName>PoolsData</DataSetName>
+            <Top>8.71305in</Top>
+            <Height>1.78695in</Height>
+            <Width>7.5in</Width>
+            <ZIndex>5</ZIndex>
+            <Style>
+              <Border>
+                <Color>LightGrey</Color>
+                <Style>None</Style>
+              </Border>
+              <BackgroundColor>White</BackgroundColor>
+              <BackgroundGradientType>None</BackgroundGradientType>
+            </Style>
+          </Chart>
+        </ReportItems>
+        <Height>10.5in</Height>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Body>
+      <Width>7.5in</Width>
+      <Page>
+        <PageFooter>
+          <Height>0.45in</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="ExecutionTime">
+              <rd:DefaultName>ExecutionTime</rd:DefaultName>
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Globals!ExecutionTime</Value>
+                      <Style />
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.2in</Top>
+              <Left>5.5in</Left>
+              <Height>0.25in</Height>
+              <Width>2in</Width>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+          </ReportItems>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </PageFooter>
+        <LeftMargin>0.5in</LeftMargin>
+        <RightMargin>0.5in</RightMargin>
+        <TopMargin>0.5in</TopMargin>
+        <BottomMargin>0.5in</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="SampleID">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PA20200477B01</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>SampleID</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>4</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>SampleID</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+  <EmbeddedImages>
+    <EmbeddedImage Name="DeNoraLogo">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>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</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
+</Report>
